@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Missoula Writing Collaborative — New Writer Onboarding Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF7F2',
+            card: '#FFFFFF',
+            sand: '#F2ECE1',
+            forest: {
+              DEFAULT: '#1E3A2F',
+              light: '#2C5243',
+              dark: '#142820',
+              muted: '#E6EFEA',
+            },
+            terracotta: {
+              DEFAULT: '#B85D3B',
+              light: '#C96D4B',
+              dark: '#8F4327',
+              muted: '#FBEAE4',
+              soft: '#F5E3DC',
+            },
+            warmborder: '#E5DEC9',
+            ink: {
+              DEFAULT: '#1F2421',
+              muted: '#525C56',
+            },
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #FAF7F2;
+      color: #1F2421;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    /* Custom checkbox styling for large thumb-friendly targets */
+    .mwc-checkbox:checked + div {
+      text-decoration: line-through;
+      color: #78716C;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 sm:pb-16 antialiased selection:bg-terracotta-muted selection:text-forest-dark">
+
+  <!-- Sticky Top Header & Search + Progress -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-warmborder shadow-xs">
+    <div class="max-w-3xl mx-auto px-4 pt-3 pb-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Spot 1: Top Header MWC Emblem / Custom Logo Slot -->
+          <div class="mwc-logo-slot w-11 h-11 rounded-full bg-paper text-forest-dark flex items-center justify-center shrink-0 shadow-xs overflow-hidden p-0"></div>
+          <div class="truncate">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta-dark">Missoula Writing Collaborative</p>
+            <h1 class="font-editorial text-base sm:text-lg font-bold text-forest-dark truncate">Writer in Residence Hub</h1>
+          </div>
+        </div>
+
+        <!-- Progress Pill -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="bg-forest-muted px-3 py-1.5 rounded-full flex items-center gap-2 border border-forest/20">
+            <span class="text-xs font-bold text-forest-dark" id="progressText">0% Done</span>
+            <div class="w-12 sm:w-16 h-2 bg-white rounded-full overflow-hidden border border-forest/20">
+              <div id="progressBar" class="h-full bg-terracotta transition-all duration-300 rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instant Search Bar -->
+      <div class="mt-2.5 relative">
+        <label for="quickSearch" class="sr-only">Search onboarding handbook</label>
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-ink-muted absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <input
+            id="quickSearch"
+            type="search"
+            placeholder="Quick-find: TimeStation, CPS, mileage, donor, rubric..."
+            class="w-full pl-10 pr-16 py-2.5 text-sm bg-white border border-warmborder rounded-xl focus:outline-none focus:ring-2 focus:ring-terracotta focus:border-forest placeholder:text-stone-400"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="hidden absolute right-2.5 px-2.5 py-1 text-xs font-semibold text-forest-dark hover:bg-forest-muted bg-sand rounded-lg"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop / Tablet Top Tab Bar (4 Tabs) -->
+      <nav aria-label="Main sections" class="hidden sm:grid grid-cols-4 gap-2 mt-3">
+        <button
+          type="button"
+          data-tab-target="welcome"
+          class="tab-btn py-2.5 px-3 rounded-xl text-xs lg:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-forest text-white shadow-xs"
+        >
+          <span>1. Welcome &amp; Pay</span>
+        </button>
+        <button
+          type="button"
+          data-tab-target="stages"
+          class="tab-btn py-2.5 px-3 rounded-xl text-xs lg:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-sand text-ink hover:bg-forest-muted"
+        >
+          <span>2. 4 Residency Stages</span>
+        </button>
+        <button
+          type="button"
+          data-tab-target="tools"
+          class="tab-btn py-2.5 px-3 rounded-xl text-xs lg:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-sand text-ink hover:bg-forest-muted"
+        >
+          <span>3. Class &amp; Print Tools</span>
+        </button>
+        <button
+          type="button"
+          data-tab-target="mandated"
+          class="tab-btn py-2.5 px-3 rounded-xl text-xs lg:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-sand text-ink hover:bg-forest-muted"
+        >
+          <span>4. Mandated Reporting</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-3xl mx-auto px-4 pt-5 space-y-5">
+
+    <!-- Search Results Banner (Visible only when searching) -->
+    <div id="searchStatusBanner" class="hidden bg-terracotta-muted border border-terracotta/40 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+      <p class="text-sm text-ink">
+        Showing <span id="searchMatchCount" class="font-bold text-forest-dark">0</span> matching sections across all tabs for "<span id="searchQueryEcho" class="font-semibold"></span>".
+      </p>
+      <button type="button" id="bannerResetSearch" class="text-xs font-bold text-terracotta-dark underline shrink-0 py-1 px-2">
+        Exit Search
+      </button>
+    </div>
+
+    <div id="noSearchResults" class="hidden bg-white border border-warmborder rounded-2xl p-8 text-center space-y-2">
+      <p class="font-editorial text-lg font-bold text-forest-dark">No matching onboarding sections found</p>
+      <p class="text-sm text-ink-muted">Try searching for keywords like <span class="font-medium text-ink">TimeStation</span>, <span class="font-medium text-ink">CPS</span>, <span class="font-medium text-ink">mileage</span>, <span class="font-medium text-ink">syllabus</span>, <span class="font-medium text-ink">donor</span>, or <span class="font-medium text-ink">rubric</span>.</p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: WELCOME & PAY                                      -->
+    <!-- ========================================================= -->
+    <section id="tab-welcome" class="tab-panel space-y-5">
+
+      <!-- Mission Hero Card -->
+      <article class="searchable-card bg-forest text-paper rounded-3xl p-5 sm:p-7 shadow-sm relative overflow-hidden border border-forest-dark">
+        <div class="relative z-10 space-y-4">
+          <!-- Spot 2: Welcome / Who We Are Card Header Logo + Custom Logo Uploader -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/15">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="mwc-logo-slot w-14 h-14 rounded-full bg-paper text-forest-dark flex items-center justify-center shrink-0 overflow-hidden shadow-xs p-0"></div>
+              <div class="min-w-0">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-terracotta text-white text-[11px] font-bold tracking-wide">
+                  <span>Western Montana • Est. 1994</span>
+                </span>
+                <p class="text-xs font-semibold text-terracotta-soft mt-1 truncate">Who We Are • Writers in the Schools</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="customLogoInput" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-terracotta/40 text-xs font-semibold cursor-pointer transition-colors">
+                Upload MWC Logo
+              </label>
+              <input id="customLogoInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="sr-only" />
+              <button
+                type="button"
+                id="clearCustomLogoBtn"
+                class="hidden px-2.5 py-1.5 rounded-xl bg-terracotta text-white text-xs font-semibold hover:bg-terracotta-light transition-colors"
+              >
+                Use Circle Logo
+              </button>
+            </div>
+          </div>
+          <p id="logoUploadStatus" class="hidden text-xs text-terracotta-soft font-medium"></p>
+
+          <blockquote class="font-editorial text-xl sm:text-2xl font-bold leading-snug text-white">
+            “We partner with schools and communities to teach the imaginative power of language.”
+          </blockquote>
+          <p class="text-sm sm:text-base text-paper/95 leading-relaxed">
+            Welcome to the <strong class="text-terracotta-soft">Missoula Writing Collaborative (MWC)</strong>! Active in Western Montana since 1994, our core <strong class="text-terracotta-soft">Writers in the Schools</strong> program brings practicing writers into classrooms to teach kids to love to write by guiding them to write <em>often, clearly, vividly, and without fear</em>.
+          </p>
+          <div class="pt-1 flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-terracotta/40 text-xs font-semibold text-terracotta-soft">Creativity</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-terracotta/40 text-xs font-semibold text-terracotta-soft">Empowerment</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-terracotta/40 text-xs font-semibold text-terracotta-soft">Inclusion</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-terracotta/40 text-xs font-semibold text-terracotta-soft">Excellence</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-terracotta/40 text-xs font-semibold text-terracotta-soft">Hope</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-terracotta/40 text-xs font-semibold text-terracotta-soft">Compassion</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- The Team & Resources -->
+      <article class="searchable-card bg-white border border-warmborder rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Community &amp; Support</span>
+            <h2 class="font-editorial text-xl font-bold text-forest-dark mt-0.5">The Team &amp; Office Resources</h2>
+          </div>
+        </div>
+
+        <p class="text-sm text-ink-muted leading-relaxed">
+          You are joining a community of practicing <strong class="text-ink">poets, musicians, and fiction/non-fiction authors</strong>. Lean on your fellow writers and MWC leadership whenever you need lesson ideas or classroom advice.
+        </p>
+
+        <div class="p-4 rounded-xl bg-forest-muted/80 border border-forest/20 space-y-2.5">
+          <a
+            href="https://missoulawritingcollaborative.org/writers/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between gap-3 group"
+          >
+            <div class="space-y-0.5">
+              <p class="text-xs font-bold uppercase tracking-wide text-terracotta-dark">Meet the Team</p>
+              <p class="text-sm font-bold text-forest-dark group-hover:underline">Writers in Residence Bios</p>
+              <p class="text-xs text-ink-muted leading-relaxed">Browse fellow teaching artists' bios on the MWC website.</p>
+            </div>
+            <span aria-hidden="true" class="text-forest-dark font-bold text-base shrink-0">↗</span>
+          </a>
+          <p class="text-xs text-ink leading-relaxed pt-2 border-t border-forest/15">
+            Submit your own bio and headshot for the MWC website to
+            <a
+              href="mailto:jenn@missoulawritingcollaborative.org"
+              class="font-semibold text-forest-dark hover:text-terracotta-dark underline break-all"
+            >jenn@missoulawritingcollaborative.org</a>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-paper border border-warmborder space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wide text-terracotta-dark">Residency Director</p>
+            <p class="text-sm font-bold text-ink">Kiara Downey</p>
+            <a href="mailto:kiara@missoulawritingcollaborative.org" class="inline-block text-xs sm:text-sm font-semibold text-forest-dark hover:text-terracotta-dark underline break-all">kiara@missoulawritingcollaborative.org</a>
+          </div>
+          <div class="p-3.5 rounded-xl bg-paper border border-warmborder space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wide text-terracotta-dark">Executive Director</p>
+            <p class="text-sm font-bold text-ink">Caroline Simms</p>
+            <a href="mailto:caroline@missoulawritingcollaborative.org" class="inline-block text-xs sm:text-sm font-semibold text-forest-dark hover:text-terracotta-dark underline break-all">caroline@missoulawritingcollaborative.org</a>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-terracotta-muted/70 border border-terracotta/30 space-y-2">
+          <div class="flex items-center gap-2 text-forest-dark font-bold text-sm">
+            <svg class="w-4 h-4 shrink-0 text-terracotta-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>MWC Office: 725 Toole Ave, Unit 19, Missoula, MT 59802</span>
+          </div>
+          <p class="text-xs sm:text-sm text-ink leading-relaxed">
+            A welcoming space to work, gather with fellow writers, borrow mentor texts, and browse <strong class="text-forest-dark">decades of past residency anthologies</strong> for inspiration.
+          </p>
+        </div>
+
+        <!-- Quick Resource Link -->
+        <a
+          href="https://drive.google.com/drive/folders/0AEzRY5h_RA7DUk9PVA"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-between w-full p-3.5 rounded-xl bg-forest text-white hover:bg-forest-light transition-colors font-semibold text-sm shadow-2xs"
+        >
+          <span class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-terracotta-soft shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+            </svg>
+            <span>Open Shared MWC Google Drive Folder</span>
+          </span>
+          <span aria-hidden="true" class="text-terracotta-soft font-bold">↗</span>
+        </a>
+      </article>
+
+      <!-- Getting Paid & TimeStation -->
+      <article class="searchable-card bg-white border border-warmborder rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Compensation &amp; Payroll</span>
+          <h2 class="font-editorial text-xl font-bold text-forest-dark mt-0.5">Getting Paid &amp; Logging Hours</h2>
+        </div>
+
+        <ul class="space-y-3 text-sm text-ink leading-relaxed">
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-forest-muted text-forest-dark border border-forest/25 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span><strong>Bi-Weekly Pay Schedule:</strong> You are paid <strong>every other Friday</strong> during active teaching months.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-forest-muted text-forest-dark border border-forest/25 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span><strong>What Your Wage Covers:</strong> Your contracted hourly teaching wage is calculated to cover classroom instruction <em>plus</em> lesson preparation and reading/responding to student writing.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-forest-muted text-forest-dark border border-forest/25 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span><strong>TimeStation Logging:</strong> Log all teaching hours, administrative meetings, and mileage directly in <strong>TimeStation</strong>.</span>
+          </li>
+        </ul>
+
+        <!-- Action Buttons Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+          <a
+            href="https://www.mytimestation.com/Login.asp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-3.5 rounded-xl bg-forest text-white hover:bg-forest-light transition-colors text-sm font-semibold flex items-center justify-between"
+          >
+            <span>TimeStation Login</span>
+            <span class="text-terracotta-soft">↗</span>
+          </a>
+          <a
+            href="https://drive.google.com/drive/folders/1OP1gyVPGs_Pe_MBQaOk14TVoyiBPGiLQ"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-3.5 rounded-xl bg-terracotta-muted text-terracotta-dark border border-terracotta/30 hover:bg-terracotta-soft transition-colors text-sm font-semibold flex items-center justify-between"
+          >
+            <span>Payment Walkthrough</span>
+            <span>↗</span>
+          </a>
+          <a
+            href="https://docs.google.com/spreadsheets/d/1ay9zx7nXW07yf1quTlcBwfmTJTyexC5dcoEXKExIyPg/edit?gid=1766268476#gid=1766268476"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-3.5 rounded-xl bg-terracotta-muted text-terracotta-dark border border-terracotta/30 hover:bg-terracotta-soft transition-colors text-sm font-semibold flex items-center justify-between"
+          >
+            <span>Mileage Spreadsheet</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Meetings, PD & Annual Observation -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Meetings & PD -->
+        <article class="searchable-card bg-white border border-warmborder rounded-2xl p-5 shadow-xs space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Training &amp; Community</span>
+          <h3 class="font-editorial text-lg font-bold text-forest-dark">Meetings &amp; Professional Development</h3>
+          <ul class="space-y-2.5 text-sm text-ink-muted leading-relaxed">
+            <li>• <strong class="text-ink">Writer Gatherings:</strong> Informal ~20-minute business meetings followed by social time a few times each year.</li>
+            <li>• <strong class="text-ink">Paid Attendance:</strong> Paid for 1 hour per meeting at the administrative rate (<strong class="text-terracotta-dark">$25/hour in 2026–2027</strong>). <strong class="text-ink">2 meetings per year are required.</strong></li>
+            <li>• <strong class="text-ink">Small-Group PD:</strong> Targeted workshops on anthologies, teacher communication, and lesson planning. Some sessions are optional, though familiarity with all covered content is required. Writers are paid when sharing expertise.</li>
+            <li>• <strong class="text-ink">Peer Final Readings:</strong> In addition to doing class observations, Writers in Residence are encouraged to attend one another's Final Readings. MWC will pay each Writer in Residence <strong class="text-terracotta-dark">$25 per attendance</strong> at one Final Reading each semester.</li>
+          </ul>
+        </article>
+
+        <!-- Observations -->
+        <article class="searchable-card bg-white border border-warmborder rounded-2xl p-5 shadow-xs flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Growth &amp; Feedback</span>
+            <h3 class="font-editorial text-lg font-bold text-forest-dark">Annual Classroom Observation</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              The Residency Director conducts <strong class="text-ink">one formal Observation per academic year</strong>—attending a full class session followed by a written review and supportive debrief.
+            </p>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              You will receive the Observation Rubric <strong class="text-ink">at least 1 week prior</strong> to your scheduled visit.
+            </p>
+          </div>
+          <a
+            href="https://docs.google.com/document/u/0/d/1POxecYEgyHC1KfmGwc69K8l1QcIBmZziMKVqRZ6QDuA/edit"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full p-3 rounded-xl bg-terracotta-muted text-terracotta-dark border border-terracotta/30 hover:bg-forest hover:text-white transition-colors text-sm font-semibold flex items-center justify-between"
+          >
+            <span>View Observation Rubric</span>
+            <span>↗</span>
+          </a>
+        </article>
+      </div>
+
+      <!-- Quick Next Step CTA -->
+      <div class="pt-1">
+        <button
+          type="button"
+          data-tab-target="stages"
+          class="w-full py-4 px-5 rounded-2xl bg-forest text-white font-semibold text-sm sm:text-base shadow-sm hover:bg-forest-light transition-all flex items-center justify-between"
+        >
+          <span>Continue to Step 2: The 4 Residency Stages</span>
+          <span aria-hidden="true" class="text-terracotta-soft font-bold">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: THE 4 RESIDENCY STAGES                             -->
+    <!-- ========================================================= -->
+    <section id="tab-stages" class="tab-panel hidden space-y-5">
+
+      <!-- Stage Filter Pills -->
+      <div class="bg-white border border-warmborder rounded-2xl p-2 shadow-xs">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5" role="tablist" aria-label="Residency Stages">
+          <button type="button" data-stage-filter="all" class="stage-pill py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-bold bg-forest text-white transition-all">
+            All Stages
+          </button>
+          <button type="button" data-stage-filter="1" class="stage-pill py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-paper text-ink hover:bg-forest-muted transition-all">
+            1. Preparing
+          </button>
+          <button type="button" data-stage-filter="2" class="stage-pill py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-paper text-ink hover:bg-forest-muted transition-all">
+            2. Traveling
+          </button>
+          <button type="button" data-stage-filter="3" class="stage-pill py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-paper text-ink hover:bg-forest-muted transition-all">
+            3. Teaching
+          </button>
+          <button type="button" data-stage-filter="4" class="stage-pill col-span-2 sm:col-span-1 py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-paper text-ink hover:bg-forest-muted transition-all">
+            4. Anthologies
+          </button>
+        </div>
+      </div>
+
+      <!-- STAGE 1: PREPARING -->
+      <article data-stage="1" class="stage-block searchable-card bg-white border border-warmborder rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-warmborder pb-3.5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Stage 1 of 4</span>
+            <h2 class="font-editorial text-xl sm:text-2xl font-bold text-forest-dark">Preparing for Your Residency</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-forest-muted text-forest-dark border border-forest/25 text-xs font-bold">1 Month – 1 Week Out</span>
+        </div>
+
+        <!-- Montana Law Callout -->
+        <div class="p-4 rounded-xl bg-paper border border-warmborder border-l-4 border-l-terracotta space-y-1.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <p class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Montana Law Requirement</p>
+            <span class="px-2.5 py-0.5 rounded-full bg-forest-muted text-forest-dark border border-forest/20 text-[11px] font-bold">Required Supervision</span>
+          </div>
+          <p class="text-sm font-bold text-forest-dark">
+            The classroom teacher MUST remain present in the room while you work with students.
+          </p>
+          <p class="text-xs sm:text-sm text-ink-muted">
+            If a teacher steps out for an extended period, contact the Residency Director immediately.
+          </p>
+        </div>
+
+        <!-- Interactive Stage 1 Checklist -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-forest-dark uppercase tracking-wide">Action Checklist (Tap to Check Off)</h3>
+            <span class="text-xs font-semibold text-terracotta-dark">Stage 1 Prep</span>
+          </div>
+
+          <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-paper hover:bg-forest-muted/50 border border-warmborder hover:border-forest/30 cursor-pointer transition-colors">
+            <input type="checkbox" data-task-id="s1-handoff" class="mwc-checkbox mt-0.5 w-5 h-5 rounded accent-terracotta shrink-0 cursor-pointer" />
+            <div class="text-sm leading-relaxed">
+              <span class="font-semibold text-forest-dark">Complete Teacher Hand-Off (1+ Month Prior):</span> After the Residency Director sets up the residency, finalize exact days and hours directly with your host teacher(s).
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-paper hover:bg-forest-muted/50 border border-warmborder hover:border-forest/30 cursor-pointer transition-colors">
+            <input type="checkbox" data-task-id="s1-spreadsheet" class="mwc-checkbox mt-0.5 w-5 h-5 rounded accent-terracotta shrink-0 cursor-pointer" />
+            <div class="text-sm leading-relaxed">
+              <span class="font-semibold text-forest-dark">Log Contacts &amp; Schedule in Shared Spreadsheet:</span> Enter finalized residency dates, times, teacher names, and teacher email addresses into the shared MWC spreadsheet.
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-paper hover:bg-forest-muted/50 border border-warmborder hover:border-forest/30 cursor-pointer transition-colors">
+            <input type="checkbox" data-task-id="s1-intro-email" class="mwc-checkbox mt-0.5 w-5 h-5 rounded accent-terracotta shrink-0 cursor-pointer" />
+            <div class="text-sm leading-relaxed">
+              <span class="font-semibold text-forest-dark">Send Written Welcome &amp; Expectations:</span> Build rapport and trust early by emailing teachers a warm overview of the program and classroom expectations.
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-paper hover:bg-forest-muted/50 border border-warmborder hover:border-forest/30 cursor-pointer transition-colors">
+            <input type="checkbox" data-task-id="s1-syllabus" class="mwc-checkbox mt-0.5 w-5 h-5 rounded accent-terracotta shrink-0 cursor-pointer" />
+            <div class="text-sm leading-relaxed">
+              <span class="font-semibold text-forest-dark">Submit Syllabus / Proposed Outline (1+ Week Prior):</span> Share your syllabus or lesson outline at least 1 week before your first class (a slide deck or Google Classroom format is recommended).
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-paper hover:bg-forest-muted/50 border border-warmborder hover:border-forest/30 cursor-pointer transition-colors">
+            <input type="checkbox" data-task-id="s1-supplies" class="mwc-checkbox mt-0.5 w-5 h-5 rounded accent-terracotta shrink-0 cursor-pointer" />
+            <div class="text-sm leading-relaxed">
+              <span class="font-semibold text-forest-dark">Coordinate Classroom Supplies &amp; Mentor Texts in Advance:</span> Confirm with teachers that students have colored pencils, highlighters, and dedicated writing folders, and pick up any needed mentor texts or anthologies from the MWC office at <strong>725 Toole Ave, Unit 19, Missoula, MT 59802</strong>. Bring your passions—and stay flexible if a poem doesn't land!
+            </div>
+          </label>
+        </div>
+      </article>
+
+      <!-- STAGE 2: TRAVELING -->
+      <article data-stage="2" class="stage-block searchable-card bg-white border border-warmborder rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex items-center justify-between border-b border-warmborder pb-3.5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Stage 2 of 4</span>
+            <h2 class="font-editorial text-xl sm:text-2xl font-bold text-forest-dark">Traveling to Schools</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-forest-muted text-forest-dark border border-forest/20 text-xs font-bold">2 – 80+ Miles</span>
+        </div>
+
+        <p class="text-sm text-ink-muted leading-relaxed">
+          A <strong class="text-ink">working, reliable vehicle is required</strong>, as partner schools range from 2 miles in town to 80+ miles across Western Montana. Always budget extra buffer time to check in at the front office and set up before the bell.
+        </p>
+
+        <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-paper hover:bg-sand border border-warmborder cursor-pointer transition-colors">
+          <input type="checkbox" data-task-id="s2-mileage" class="mwc-checkbox mt-0.5 w-5 h-5 rounded accent-terracotta shrink-0 cursor-pointer" />
+          <div class="text-sm leading-relaxed">
+            <span class="font-semibold text-ink">Track Every School Trip in TimeStation:</span> Mileage is reimbursed at current Montana State / IRS standard mileage rates using MWC's school-specific distance chart.
+          </div>
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <a
+            href="https://www.mytimestation.com/Login.asp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-3 rounded-xl bg-forest text-white hover:bg-forest-light transition-colors text-xs sm:text-sm font-semibold flex items-center justify-between"
+          >
+            <span>Log Trip in TimeStation</span>
+            <span class="text-terracotta-soft">↗</span>
+          </a>
+          <a
+            href="https://docs.google.com/spreadsheets/d/1ay9zx7nXW07yf1quTlcBwfmTJTyexC5dcoEXKExIyPg/edit?gid=1766268476#gid=1766268476"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-3 rounded-xl bg-terracotta-muted text-terracotta-dark border border-terracotta/30 hover:bg-terracotta-soft transition-colors text-xs sm:text-sm font-semibold flex items-center justify-between"
+          >
+            <span>School Mileage Chart</span>
+            <span>↗</span>
+          </a>
+          <a
+            href="https://www.irs.gov/tax-professionals/standard-mileage-rates"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-3 rounded-xl bg-terracotta-muted text-terracotta-dark border border-terracotta/30 hover:bg-terracotta-soft transition-colors text-xs sm:text-sm font-semibold flex items-center justify-between"
+          >
+            <span>IRS Mileage Rates</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- STAGE 3: TEACHING -->
+      <article data-stage="3" class="stage-block searchable-card bg-white border border-warmborder rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex items-center justify-between border-b border-warmborder pb-3.5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Stage 3 of 4</span>
+            <h2 class="font-editorial text-xl sm:text-2xl font-bold text-forest-dark">Teaching &amp; The 60-Minute Arc</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-forest-muted text-forest-dark border border-forest/20 text-xs font-bold">20 • 20 • 20 Min</span>
+        </div>
+
+        <!-- 60-Minute Arc Breakdown Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-paper border border-warmborder space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest-muted text-forest-dark text-[11px] font-bold">0–20 Min</span>
+            <h3 class="font-editorial text-base font-bold text-forest-dark">1. Appreciating</h3>
+            <p class="text-xs text-ink-muted leading-relaxed">Introduce students to a range of diverse poets, techniques, and poetic devices (imagery, metaphor, repetition, rhythm). Read poems aloud and invite students to notice what moves or surprises them. Be creative and engaging as you share your love of creative writing!</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-paper border border-warmborder space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest-muted text-forest-dark text-[11px] font-bold">20–40 Min</span>
+            <h3 class="font-editorial text-base font-bold text-forest-dark">2. Writing</h3>
+            <p class="text-xs text-ink-muted leading-relaxed">Launch open-ended prompts. Encourage fearless drafting and vivid imagery without focusing on spelling or grammar.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-paper border border-warmborder space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest-muted text-forest-dark text-[11px] font-bold">40–60 Min</span>
+            <h3 class="font-editorial text-base font-bold text-forest-dark">3. Sharing</h3>
+            <p class="text-xs text-ink-muted leading-relaxed">Invite students to read aloud and celebrate every voice with specific praise for vivid words and images.</p>
+          </div>
+        </div>
+
+        <!-- Quick Link to Live Classroom Timer -->
+        <div class="p-3.5 rounded-xl bg-terracotta-muted/70 border border-terracotta/30 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-medium text-ink">Need a live 20-minute countdown timer during class?</span>
+          <button type="button" data-tab-target="tools" class="px-3.5 py-1.5 rounded-lg bg-forest text-white text-xs font-semibold hover:bg-forest-light transition-colors">
+            Open Class Pacing Timer →
+          </button>
+        </div>
+
+        <!-- Core Mentor Texts & IEFA Resources -->
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-bold text-forest-dark uppercase tracking-wide">Core Classroom Texts &amp; Indian Education for All</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="p-3.5 rounded-xl bg-paper border border-warmborder space-y-1">
+              <p class="text-xs font-bold text-terracotta-dark uppercase">MWC Office Copy</p>
+              <p class="text-sm font-bold text-ink">Poetry Everywhere</p>
+              <p class="text-xs text-ink-muted">By Sheryl Noethe &amp; Jack Collom. Borrow free from the MWC office—<strong>do NOT purchase on your own</strong>.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-paper border border-warmborder space-y-1">
+              <p class="text-xs font-bold text-terracotta-dark uppercase">MWC Office Copy</p>
+              <p class="text-sm font-bold text-ink">Birthright: Born to Poetry</p>
+              <p class="text-xs text-ink-muted">Collection of Montana Indian Poetry. Copies are stocked in the MWC office for your lessons.</p>
+            </div>
+            <a
+              href="https://opi.mt.gov/Academic-Outcomes/Indian-Education/Indian-Education-for-All"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="p-3.5 rounded-xl bg-forest-muted/80 border border-forest/20 hover:bg-forest-muted transition-colors flex flex-col justify-between space-y-1"
+            >
+              <div>
+                <p class="text-xs font-bold text-forest-dark uppercase">Montana OPI ↗</p>
+                <p class="text-sm font-bold text-ink">Indian Education for All</p>
+              </div>
+              <p class="text-xs text-ink-muted">Official Montana OPI curriculum &amp; cultural resources.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Session 12 Final Reading Callout -->
+        <div class="p-4 rounded-xl bg-sand border border-warmborder space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-editorial text-base font-bold text-forest-dark">Final Reading (Session 12)</h3>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-terracotta text-white">1-Hour Celebration</span>
+          </div>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            Dedicate the entire <strong class="text-ink">12th session</strong> to a celebratory student reading. Invite parents and families, and <strong class="text-ink">notify the Residency Director well ahead of time</strong> with dates/times (the Executive Director may also invite donors or board members).
+          </p>
+          <label class="flex items-start gap-3 pt-1 cursor-pointer">
+            <input type="checkbox" data-task-id="s3-final-reading" class="mwc-checkbox mt-0.5 w-5 h-5 rounded accent-terracotta shrink-0 cursor-pointer" />
+            <div class="text-sm font-semibold text-ink">Notify Residency Director of Session 12 Final Reading date &amp; time in advance</div>
+          </label>
+        </div>
+      </article>
+
+      <!-- STAGE 4: ANTHOLOGIZING -->
+      <article data-stage="4" class="stage-block searchable-card bg-white border border-warmborder rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex items-center justify-between border-b border-warmborder pb-3.5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Stage 4 of 4</span>
+            <h2 class="font-editorial text-xl sm:text-2xl font-bold text-forest-dark">Anthologizing &amp; Publication</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-terracotta-muted text-terracotta-dark text-xs font-bold">30-Day Cutoff</span>
+        </div>
+
+        <!-- Spot 3: Anthology & Final Reading Spotlight Card -->
+        <div class="p-4 rounded-2xl bg-paper border border-warmborder flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="mwc-logo-slot w-14 h-14 rounded-full bg-paper text-forest-dark flex items-center justify-center shrink-0 overflow-hidden p-0"></div>
+            <div class="space-y-0.5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta-dark">Anthology &amp; Final Reading Spotlight</p>
+              <p class="text-sm font-bold text-forest-dark">Student Voices in Print • Session 12 Celebration</p>
+              <p class="text-xs text-ink-muted leading-relaxed">Celebrate student authors at the Session 12 Final Reading and deliver printed anthologies within 30 days.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Privacy & Templates Banner -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-forest-muted border border-forest/20">
+          <div class="space-y-0.5">
+            <p class="text-xs font-bold uppercase tracking-wide text-forest-dark">Student Privacy Rule</p>
+            <p class="text-sm font-semibold text-ink">Identify students by First Name and Last Initial ONLY (no full last names).</p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button
+              type="button"
+              data-tab-target="tools"
+              class="px-3.5 py-2 rounded-xl bg-white text-forest-dark border border-forest/25 text-xs font-bold hover:bg-paper transition-colors"
+            >
+              Copy Calculator
+            </button>
+            <a
+              href="https://drive.google.com/drive/folders/18jXEoShn34b-EyD6xT9RQZuh5miEhDP9?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-light transition-colors text-center"
+            >
+              Anthology Samples ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Core Anatomy & Production Checklist -->
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-bold text-forest-dark uppercase tracking-wide">Required Anthology Anatomy &amp; Delivery Checklist</h3>
+
+          <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-paper hover:bg-sand border border-warmborder cursor-pointer transition-colors">
+            <input type="checkbox" data-task-id="s4-inside-front" class="mwc-checkbox mt-0.5 w-5 h-5 rounded accent-terracotta shrink-0 cursor-pointer" />
+            <div class="text-sm leading-relaxed">
+              <span class="font-semibold text-ink">Inside Front Cover:</span> Include the official list of MWC writers, staff, and general MWC organization information.
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-paper hover:bg-sand border border-warmborder cursor-pointer transition-colors">
+            <input type="checkbox" data-task-id="s4-first-page" class="mwc-checkbox mt-0.5 w-5 h-5 rounded accent-terracotta shrink-0 cursor-pointer" />
+            <div class="text-sm leading-relaxed">
+              <span class="font-semibold text-ink">First Page (Writer's Introduction):</span> Write a warm letter of introduction addressed to students, teachers, school staff, and families.
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-paper hover:bg-sand border border-warmborder cursor-pointer transition-colors">
+            <input type="checkbox" data-task-id="s4-inside-back" class="mwc-checkbox mt-0.5 w-5 h-5 rounded accent-terracotta shrink-0 cursor-pointer" />
+            <div class="text-sm leading-relaxed">
+              <span class="font-semibold text-ink">Inside Back Cover:</span> Insert the official 1-page MWC summer camp advertisement.
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-paper hover:bg-sand border border-warmborder cursor-pointer transition-colors">
+            <input type="checkbox" data-task-id="s4-back-cover" class="mwc-checkbox mt-0.5 w-5 h-5 rounded accent-terracotta shrink-0 cursor-pointer" />
+            <div class="text-sm leading-relaxed">
+              <span class="font-semibold text-ink">Back Cover (VITAL — Check Year!):</span> Include the current academic year's list of donors &amp; supporters with the <strong>academic year explicitly noted at the top</strong>.
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-paper hover:bg-sand border border-warmborder cursor-pointer transition-colors">
+            <input type="checkbox" data-task-id="s4-mcps-print" class="mwc-checkbox mt-0.5 w-5 h-5 rounded accent-terracotta shrink-0 cursor-pointer" />
+            <div class="text-sm leading-relaxed">
+              <span class="font-semibold text-ink">Print via MCPS Print Shop (7–10 Business Days Lead Time):</span> Order copies equal to <strong>Students + Teachers + 1 School + 1 Writer + 5 MWC Office</strong>. Send files early—especially at the end of the school year.
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-paper hover:bg-sand border border-warmborder cursor-pointer transition-colors">
+            <input type="checkbox" data-task-id="s4-deliver-timestat" class="mwc-checkbox mt-0.5 w-5 h-5 rounded accent-terracotta shrink-0 cursor-pointer" />
+            <div class="text-sm leading-relaxed">
+              <span class="font-semibold text-ink">Deliver Within 1 Month &amp; Log Manual Punch:</span> Publish and distribute within 1 month of residency end (ideally at Final Reading). Enter a <strong>manual punch in TimeStation</strong> noting the school name + <code>"Anthology"</code>. MWC pays for 1 extra delivery trip if completed within 30 days of the Final Reading.
+            </div>
+          </label>
+        </div>
+
+        <!-- 30-Day Anthology Submission Window Note -->
+        <div class="p-4 rounded-xl bg-terracotta-muted border border-terracotta/40 flex items-start gap-3">
+          <svg class="w-5 h-5 text-terracotta-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div class="text-xs sm:text-sm text-ink leading-relaxed">
+            <strong class="text-terracotta-dark">30-Day Anthology Submission Window:</strong> To receive the full anthology stipend and ensure timely printing and delivery to students and families, please complete and deliver your anthology within 30 days of your final residency date (anthologies completed after the 30-day window receive a <strong>$150</strong> stipend).
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: INTERACTIVE CLASS & PRINT TOOLS                    -->
+    <!-- ========================================================= -->
+    <section id="tab-tools" class="tab-panel hidden space-y-5">
+
+      <!-- TOOL A: LIVE 60-MINUTE CLASS PACING TIMER -->
+      <article class="searchable-card bg-white border border-warmborder rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-warmborder pb-3.5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Classroom Tool 1</span>
+            <h2 class="font-editorial text-xl font-bold text-forest-dark">60-Minute Class Pacing Timer</h2>
+            <p class="text-xs text-ink-muted mt-0.5">Tap a 20-minute phase below to switch focus or run a live classroom countdown.</p>
+          </div>
+          <div class="flex items-center gap-2 bg-forest-muted px-3.5 py-2 rounded-xl border border-forest/20 shadow-2xs">
+            <span id="timerDisplay" class="font-mono text-xl font-bold text-forest-dark tabular-nums">20:00</span>
+            <button type="button" id="timerToggleBtn" class="px-3 py-1.5 rounded-lg bg-forest text-white text-xs font-bold hover:bg-forest-light transition-colors">
+              Start
+            </button>
+            <button type="button" id="timerResetBtn" class="px-2.5 py-1.5 rounded-lg bg-white text-ink-muted text-xs font-semibold hover:text-ink border border-warmborder">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual 20-20-20 Segmented Bar -->
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-phase="appreciating" class="phase-btn p-3.5 rounded-xl text-left border-2 border-forest bg-forest text-white transition-all">
+            <span class="block text-[11px] uppercase tracking-wider text-terracotta-soft font-semibold">0–20 Min</span>
+            <span class="block font-bold text-sm sm:text-base">1. Appreciating</span>
+          </button>
+          <button type="button" data-phase="writing" class="phase-btn p-3.5 rounded-xl text-left border-2 border-warmborder bg-paper text-ink hover:border-terracotta transition-all">
+            <span class="block text-[11px] uppercase tracking-wider text-terracotta-dark font-semibold">20–40 Min</span>
+            <span class="block font-bold text-sm sm:text-base">2. Writing</span>
+          </button>
+          <button type="button" data-phase="sharing" class="phase-btn p-3.5 rounded-xl text-left border-2 border-warmborder bg-paper text-ink hover:border-terracotta transition-all">
+            <span class="block text-[11px] uppercase tracking-wider text-terracotta-dark font-semibold">40–60 Min</span>
+            <span class="block font-bold text-sm sm:text-base">3. Sharing</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Phase Detail Panel -->
+        <div id="phaseDetailBox" class="p-4 rounded-xl bg-paper border border-warmborder text-sm space-y-2">
+          <!-- Populated by JS -->
+        </div>
+      </article>
+
+      <!-- TOOL B: ANTHOLOGY PRINT COPY CALCULATOR -->
+      <article class="searchable-card bg-forest text-paper rounded-2xl p-5 sm:p-6 shadow-sm space-y-4 border border-forest-dark">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-terracotta text-white text-xs font-bold uppercase tracking-wider">Classroom Tool 2</span>
+          <h2 class="font-editorial text-xl font-bold text-white mt-1.5">MCPS Print Shop Copy Calculator</h2>
+          <p class="text-xs sm:text-sm text-paper/90 mt-0.5">Formula: Students + Classroom Teachers + 1 School + 1 Writer + 5 MWC Office</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="calcStudents" class="block text-xs font-bold text-terracotta-soft mb-1">Number of Students</label>
+            <input
+              id="calcStudents"
+              type="number"
+              min="0"
+              max="500"
+              value="24"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white text-ink font-bold text-base focus:outline-none focus:ring-2 focus:ring-terracotta"
+            />
+          </div>
+          <div>
+            <label for="calcTeachers" class="block text-xs font-bold text-terracotta-soft mb-1">Classroom Teachers</label>
+            <input
+              id="calcTeachers"
+              type="number"
+              min="0"
+              max="50"
+              value="1"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white text-ink font-bold text-base focus:outline-none focus:ring-2 focus:ring-terracotta"
+            />
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-white/10 border border-terracotta/40 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm text-paper/95 space-y-1">
+            <p id="calcBreakdownText" class="font-medium">24 students + 1 teacher + 1 school + 1 writer + 5 MWC office</p>
+            <p class="text-terracotta-soft font-semibold">Submit to MCPS Print Shop 7–10 business days ahead</p>
+          </div>
+          <div class="text-right bg-terracotta text-white px-4 py-2 rounded-xl border border-terracotta-soft/30">
+            <span class="block text-[10px] font-bold uppercase tracking-wider">Total Print Order</span>
+            <span id="calcTotalCopies" class="font-editorial text-3xl font-bold">32</span>
+            <span class="text-xs font-bold"> copies</span>
+          </div>
+        </div>
+
+        <div class="pt-1">
+          <a
+            href="https://drive.google.com/drive/folders/18jXEoShn34b-EyD6xT9RQZuh5miEhDP9?usp=drive_link"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3 px-4 rounded-xl bg-white text-forest-dark hover:bg-terracotta-soft transition-colors text-xs sm:text-sm font-bold flex items-center justify-between"
+          >
+            <span>Open Anthology Info &amp; Sample Templates Folder</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: MANDATED REPORTING                                 -->
+    <!-- ========================================================= -->
+    <section id="tab-mandated" class="tab-panel hidden space-y-5">
+
+      <!-- High-Visibility Legal Protocol Card -->
+      <article class="searchable-card bg-white border-2 border-terracotta rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-forest text-terracotta-soft flex items-center justify-center shrink-0 border border-terracotta/40">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Montana State Law • Mandatory Protocol</span>
+            <h2 class="font-editorial text-xl sm:text-2xl font-bold text-forest-dark mt-0.5">You Are a Mandated Reporter</h2>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base text-ink leading-relaxed">
+          Under Montana law, all contracted Missoula Writing Collaborative teaching artists working in schools are legally designated <strong>Mandated Reporters</strong> regarding suspected abuse and neglect of minors.
+        </p>
+
+        <!-- Step-by-Step Required Action -->
+        <div class="space-y-3">
+          <div class="p-4 rounded-2xl bg-terracotta-muted/70 border border-terracotta/40 space-y-1.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Step 1 — Report Directly to Montana CPS</p>
+            <p class="text-sm font-bold text-ink">
+              You MUST report suspected abuse or neglect <strong>DIRECTLY to Montana Child Protective Services (CPS)</strong> via phone call.
+            </p>
+            <p class="text-xs sm:text-sm text-ink-muted">
+              Telling a classroom teacher, counselor, or school principal <strong>does NOT absolve your personal legal responsibility</strong> to call CPS yourself.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-paper border border-warmborder space-y-1.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-forest-dark">Step 2 — Notify School Principal &amp; MWC Residency Director</p>
+            <p class="text-sm text-ink leading-relaxed">
+              Err on the side of caution and notify the school <strong>Principal</strong> (unless you feel uncomfortable doing so). Always contact MWC Residency Director <strong>Kiara Downey</strong> if you need support, guidance, or feel uncomfortable navigating a situation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Liability vs Good-Faith Immunity -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-forest-muted border border-forest/20 space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wide text-forest-dark">Good-Faith Immunity</p>
+            <p class="text-sm text-ink leading-relaxed">
+              Writers who make a report in good faith are protected by <strong>legal immunity</strong> under Montana law—even if an investigation is inconclusive.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-terracotta-muted/60 border border-terracotta/30 space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wide text-terracotta-dark">Personal Liability &amp; Autonomy</p>
+            <p class="text-sm text-ink leading-relaxed">
+              Writers can be held <strong>personally liable</strong> for failing to report. You have full legal authority to <strong>overrule a teacher or administrator's decision</strong> not to call CPS.
+            </p>
+          </div>
+        </div>
+
+        <!-- Direct CPS Action Link -->
+        <a
+          href="https://dphhs.mt.gov/cfsd/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-4 px-5 rounded-2xl bg-forest text-white hover:bg-forest-light transition-colors font-semibold text-sm sm:text-base flex items-center justify-between shadow-xs"
+        >
+          <span>Montana DPHHS / Child &amp; Family Services (CPS)</span>
+          <span class="text-terracotta-soft font-bold">↗</span>
+        </a>
+      </article>
+    </section>
+
+    <!-- Footer & Progress Reset -->
+    <!-- Spot 4: Footer Sign-Off with MWC Emblem / Custom Logo -->
+    <footer class="pt-4 pb-6 border-t border-warmborder flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-muted">
+      <div class="flex items-center gap-2.5">
+        <div class="mwc-logo-slot w-9 h-9 rounded-full bg-paper text-forest-dark flex items-center justify-center shrink-0 overflow-hidden p-0"></div>
+        <p><strong class="text-forest-dark">Missoula Writing Collaborative</strong> • 725 Toole Ave, Unit 19, Missoula, MT 59802</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="footerCountText">0 of 12 checklist items completed</span>
+        <button
+          type="button"
+          id="resetProgressBtn"
+          class="px-3 py-1.5 rounded-lg bg-terracotta-muted hover:bg-terracotta-soft text-terracotta-dark font-bold border border-terracotta/30 transition-colors"
+        >
+          Reset Progress
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Sticky Mobile Bottom Navigation Bar (4 Tabs) -->
+  <nav aria-label="Mobile bottom navigation" class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-warmborder shadow-lg">
+    <div class="grid grid-cols-4 gap-1 p-1.5">
+      <button
+        type="button"
+        data-tab-target="welcome"
+        class="tab-btn-mobile py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-bold bg-forest text-white transition-all"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span>Welcome</span>
+      </button>
+
+      <button
+        type="button"
+        data-tab-target="stages"
+        class="tab-btn-mobile py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-ink-muted hover:bg-paper transition-all"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+        <span>4 Stages</span>
+      </button>
+
+      <button
+        type="button"
+        data-tab-target="tools"
+        class="tab-btn-mobile py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-ink-muted hover:bg-paper transition-all"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Tools</span>
+      </button>
+
+      <button
+        type="button"
+        data-tab-target="mandated"
+        class="tab-btn-mobile py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-ink-muted hover:bg-paper transition-all"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+        <span>CPS Law</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Custom Non-Blocking Confirmation Modal for Progress Reset -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4 border border-warmborder">
+      <h3 id="resetModalTitle" class="font-editorial text-lg font-bold text-forest-dark">Reset Checklist Progress?</h3>
+      <p class="text-sm text-ink-muted">This will uncheck all saved onboarding tasks on this device. Your anthology copy calculator numbers will remain intact.</p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button type="button" id="cancelResetBtn" class="px-4 py-2 rounded-xl bg-sand text-ink text-sm font-semibold border border-warmborder">Cancel</button>
+        <button type="button" id="confirmResetBtn" class="px-4 py-2 rounded-xl bg-forest text-white text-sm font-semibold">Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'mwc_onboarding_tasks_v1';
+      const LOGO_STORAGE_KEY = 'mwc_custom_logo_v1';
+      let activeTab = 'welcome';
+
+      // -----------------------------------------------------------
+      // 0. MWC CIRCULAR LOGO & UPLOADABLE OVERRIDE SLOTS
+      // -----------------------------------------------------------
+      // Renders the uploaded "Circle Logo.png.png" badge ("THE MISSOULA WRITING COLLABORATIVE"
+      // in a circular frame with slate text, script "Writing" in crimson/terracotta, and a
+      // soft yellow circle behind the "W") flush and dead-center inside every circular badge.
+      const DEFAULT_MWC_CIRCLE_LOGO = `
+        <svg viewBox="0 0 240 240" preserveAspectRatio="xMidYMid slice" class="w-full h-full block rounded-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Missoula Writing Collaborative circular logo">
+          <circle cx="120" cy="120" r="117" fill="#FAF7F2" stroke="#474A46" stroke-width="6" />
+          <circle cx="67" cy="120" r="24" fill="#F2E27C" />
+          <text x="102" y="83" fill="#3B4963" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500" letter-spacing="2.2">THE</text>
+          <text x="102" y="106" fill="#3B4963" font-family="Inter, Arial, sans-serif" font-size="22.5" font-weight="500" letter-spacing="1.4">MISSOULA</text>
+          <text x="41" y="143" fill="#8D2B24" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="52" font-weight="700" letter-spacing="-1">Writing</text>
+          <text x="103" y="167" fill="#3B4963" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" letter-spacing="1.6">COLLABORATIVE</text>
+        </svg>
+      `;
+
+      const logoSlots = document.querySelectorAll('.mwc-logo-slot');
+      const customLogoInput = document.getElementById('customLogoInput');
+      const clearCustomLogoBtn = document.getElementById('clearCustomLogoBtn');
+      const logoUploadStatus = document.getElementById('logoUploadStatus');
+      const welcomeHeroCard = document.querySelector('#tab-welcome article.searchable-card');
+
+      function renderLogoSlots(overrideLogoUrl, isCustomOverride) {
+        const activeLogoMarkup = overrideLogoUrl
+          ? `<img src="${overrideLogoUrl}" alt="Missoula Writing Collaborative custom logo" style="width: 132%; height: 132%; max-width: none; object-fit: cover; object-position: 50% 50%;" class="block shrink-0 rounded-full" />`
+          : DEFAULT_MWC_CIRCLE_LOGO;
+
+        logoSlots.forEach((slot) => {
+          slot.style.backgroundColor = '#FAF7F2';
+          slot.classList.remove('rounded-lg', 'rounded-2xl', 'border', 'border-forest/25', 'border-forest/20', 'border-terracotta/40', 'bg-forest-muted');
+          slot.classList.add('rounded-full', 'flex', 'items-center', 'justify-center', 'overflow-hidden', 'p-0');
+          slot.innerHTML = activeLogoMarkup;
+        });
+
+        if (isCustomOverride && overrideLogoUrl) {
+          clearCustomLogoBtn.classList.remove('hidden');
+          logoUploadStatus.textContent = 'Custom uploaded logo active across all MWC logo spots. Click "Use Circle Logo" to restore Circle Logo.png.png.';
+          logoUploadStatus.classList.remove('hidden');
+        } else {
+          clearCustomLogoBtn.classList.add('hidden');
+          logoUploadStatus.textContent = '';
+          logoUploadStatus.classList.add('hidden');
+        }
+      }
+
+      function applyUploadedLogoFile(file) {
+        if (!file) return;
+
+        const validTypes = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
+        if (!validTypes.includes(file.type)) {
+          logoUploadStatus.textContent = 'Please select a PNG, JPG, WebP, or SVG logo file.';
+          logoUploadStatus.classList.remove('hidden');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (loadEvent) {
+          const result = loadEvent.target && loadEvent.target.result;
+          if (typeof result === 'string') {
+            try {
+              localStorage.setItem(LOGO_STORAGE_KEY, result);
+            } catch (e) {
+              renderLogoSlots(result, true);
+              logoUploadStatus.textContent = 'Custom logo previewed for this session (file size exceeded browser storage limit).';
+              logoUploadStatus.classList.remove('hidden');
+              return;
+            }
+            renderLogoSlots(result, true);
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function loadCustomLogo() {
+        try {
+          const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
+          if (savedLogo) {
+            renderLogoSlots(savedLogo, true);
+            return;
+          }
+        } catch (e) {
+          // Fall back to default circular logo
+        }
+        renderLogoSlots('', false);
+      }
+
+      if (customLogoInput) {
+        customLogoInput.addEventListener('change', (event) => {
+          const file = event.target.files && event.target.files[0];
+          applyUploadedLogoFile(file);
+        });
+      }
+
+      // Support dragging and dropping a logo file onto the Welcome hero card or any logo slot
+      const dropTargets = [welcomeHeroCard, ...Array.from(logoSlots)].filter(Boolean);
+      dropTargets.forEach((target) => {
+        target.addEventListener('dragover', (event) => {
+          event.preventDefault();
+          if (event.dataTransfer) {
+            event.dataTransfer.dropEffect = 'copy';
+          }
+        });
+
+        target.addEventListener('drop', (event) => {
+          event.preventDefault();
+          const droppedFile = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+          if (droppedFile) {
+            applyUploadedLogoFile(droppedFile);
+          }
+        });
+      });
+
+      if (clearCustomLogoBtn) {
+        clearCustomLogoBtn.addEventListener('click', () => {
+          try {
+            localStorage.removeItem(LOGO_STORAGE_KEY);
+          } catch (e) {
+            // Ignore storage errors
+          }
+          if (customLogoInput) customLogoInput.value = '';
+          renderLogoSlots('', false);
+        });
+      }
+
+      if (clearCustomLogoBtn) {
+        clearCustomLogoBtn.addEventListener('click', () => {
+          try {
+            localStorage.removeItem(LOGO_STORAGE_KEY);
+          } catch (e) {
+            // Ignore storage errors
+          }
+          if (customLogoInput) customLogoInput.value = '';
+          renderLogoSlots('');
+        });
+      }
+
+      // -----------------------------------------------------------
+      // 1. TAB NAVIGATION (Desktop + Mobile Sticky Nav)
+      // -----------------------------------------------------------
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      const desktopTabBtns = document.querySelectorAll('.tab-btn');
+      const mobileTabBtns = document.querySelectorAll('.tab-btn-mobile');
+
+      function switchTab(targetId) {
+        activeTab = targetId;
+
+        if (searchInput.value.trim() !== '') {
+          searchInput.value = '';
+          handleSearch('');
+        }
+
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${targetId}`);
+        });
+
+        desktopTabBtns.forEach((btn) => {
+          const isMatch = btn.dataset.tabTarget === targetId;
+          btn.className = isMatch
+            ? 'tab-btn py-2.5 px-3 rounded-xl text-xs lg:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-forest text-white shadow-xs'
+            : 'tab-btn py-2.5 px-3 rounded-xl text-xs lg:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-sand text-ink hover:bg-forest-muted';
+        });
+
+        mobileTabBtns.forEach((btn) => {
+          const isMatch = btn.dataset.tabTarget === targetId;
+          btn.className = isMatch
+            ? 'tab-btn-mobile py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-bold bg-forest text-white transition-all'
+            : 'tab-btn-mobile py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-ink-muted hover:bg-paper transition-all';
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-tab-target]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tabTarget));
+      });
+
+      // -----------------------------------------------------------
+      // 2. STAGE FILTER PILLS (Within Tab 2)
+      // -----------------------------------------------------------
+      const stagePills = document.querySelectorAll('.stage-pill');
+      const stageBlocks = document.querySelectorAll('.stage-block');
+
+      stagePills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const selected = pill.dataset.stageFilter;
+
+          stagePills.forEach((p) => {
+            const active = p.dataset.stageFilter === selected;
+            p.classList.toggle('bg-forest', active);
+            p.classList.toggle('text-white', active);
+            p.classList.toggle('bg-paper', !active);
+            p.classList.toggle('text-ink', !active);
+          });
+
+          stageBlocks.forEach((block) => {
+            if (selected === 'all' || block.dataset.stage === selected) {
+              block.classList.remove('hidden');
+            } else {
+              block.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // -----------------------------------------------------------
+      // 3. PERSISTENT CHECKLIST PROGRESS (localStorage)
+      // -----------------------------------------------------------
+      const checkboxes = document.querySelectorAll('.mwc-checkbox');
+      const progressText = document.getElementById('progressText');
+      const progressBar = document.getElementById('progressBar');
+      const footerCountText = document.getElementById('footerCountText');
+
+      function loadProgress() {
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        } catch (e) {
+          saved = {};
+        }
+
+        checkboxes.forEach((cb) => {
+          cb.checked = Boolean(saved[cb.dataset.taskId]);
+        });
+        updateProgressUI();
+      }
+
+      function saveProgress() {
+        const state = {};
+        checkboxes.forEach((cb) => {
+          if (cb.checked) state[cb.dataset.taskId] = true;
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota errors in restricted modes
+        }
+        updateProgressUI();
+      }
+
+      function updateProgressUI() {
+        const total = checkboxes.length;
+        const completed = Array.from(checkboxes).filter((cb) => cb.checked).length;
+        const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+        progressText.textContent = `${pct}% Done`;
+        progressBar.style.width = `${pct}%`;
+        footerCountText.textContent = `${completed} of ${total} checklist items completed`;
+      }
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener('change', saveProgress);
+      });
+
+      // Reset Progress Modal
+      const resetModal = document.getElementById('resetModal');
+      document.getElementById('resetProgressBtn').addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+      });
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+      });
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        checkboxes.forEach((cb) => (cb.checked = false));
+        saveProgress();
+        resetModal.classList.add('hidden');
+      });
+
+      // -----------------------------------------------------------
+      // 4. INTERACTIVE 60-MINUTE PACING GUIDE & CLASSROOM TIMER
+      // -----------------------------------------------------------
+      const phaseContent = {
+        appreciating: {
+          title: 'Phase 1: Appreciating (20 Minutes)',
+          badge: 'Read, Listen & Discover',
+          body: 'Introduce students to a range of diverse poets, techniques, and poetic devices (imagery, metaphor, repetition, rhythm). Read poems aloud and invite students to notice what moves or surprises them. Be creative and engaging as you share your love of creative writing!',
+          tip: 'Tip: Draw from Poetry Everywhere, Birthright: Born to Poetry, and Montana OPI Indian Education for All.',
+        },
+        writing: {
+          title: 'Phase 2: Writing (20 Minutes)',
+          badge: 'Unleash Creativity',
+          body: 'Launch dynamic, open-ended writing prompts. Move quietly around the room offering encouragement—focus on unleashing imagination and vivid detail rather than correcting grammar or spelling.',
+          tip: 'Tip: Write alongside the students for the first few minutes to model fearless drafting.',
+        },
+        sharing: {
+          title: 'Phase 3: Sharing (20 Minutes)',
+          badge: 'Celebrate Student Voices',
+          body: 'Invite students to read their work aloud to the class. Celebrate every reader with specific, concrete praise—calling out memorable word choices, bold images, and unexpected turns.',
+          tip: 'Tip: Teach classmates to snap or clap warmly after every reader.',
+        },
+      };
+
+      const phaseBtns = document.querySelectorAll('.phase-btn');
+      const phaseDetailBox = document.getElementById('phaseDetailBox');
+
+      function selectPhase(phaseKey) {
+        const data = phaseContent[phaseKey];
+        if (!data) return;
+
+        phaseBtns.forEach((btn) => {
+          const isSelected = btn.dataset.phase === phaseKey;
+          btn.className = isSelected
+            ? 'phase-btn p-3.5 rounded-xl text-left border-2 border-forest bg-forest text-white transition-all'
+            : 'phase-btn p-3.5 rounded-xl text-left border-2 border-warmborder bg-paper text-ink hover:border-terracotta transition-all';
+
+          const subSpan = btn.querySelector('span:first-child');
+          if (subSpan) {
+            subSpan.className = isSelected
+              ? 'block text-[11px] uppercase tracking-wider text-terracotta-soft font-semibold'
+              : 'block text-[11px] uppercase tracking-wider text-terracotta-dark font-semibold';
+          }
+        });
+
+        phaseDetailBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-forest-dark">${data.title}</h4>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-forest-muted text-forest-dark border border-forest/20">${data.badge}</span>
+          </div>
+          <p class="text-ink leading-relaxed">${data.body}</p>
+          <p class="text-xs text-terracotta-dark font-semibold pt-1">${data.tip}</p>
+        `;
+      }
+
+      phaseBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectPhase(btn.dataset.phase);
+          resetTimer();
+        });
+      });
+
+      // Live 20-Minute Countdown Timer
+      let secondsRemaining = 20 * 60;
+      let timerInterval = null;
+      const timerDisplay = document.getElementById('timerDisplay');
+      const timerToggleBtn = document.getElementById('timerToggleBtn');
+      const timerResetBtn = document.getElementById('timerResetBtn');
+
+      function formatTime(secs) {
+        const m = Math.floor(secs / 60);
+        const s = secs % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerToggleBtn.textContent = 'Start';
+      }
+
+      function resetTimer() {
+        stopTimer();
+        secondsRemaining = 20 * 60;
+        timerDisplay.textContent = formatTime(secondsRemaining);
+        timerDisplay.classList.remove('text-terracotta-dark');
+        timerDisplay.classList.add('text-forest-dark');
+      }
+
+      timerToggleBtn.addEventListener('click', () => {
+        if (timerInterval) {
+          stopTimer();
+        } else {
+          timerToggleBtn.textContent = 'Pause';
+          timerInterval = setInterval(() => {
+            if (secondsRemaining > 0) {
+              secondsRemaining -= 1;
+              timerDisplay.textContent = formatTime(secondsRemaining);
+              if (secondsRemaining <= 60) {
+                timerDisplay.classList.remove('text-forest-dark');
+                timerDisplay.classList.add('text-terracotta-dark');
+              }
+            } else {
+              stopTimer();
+              timerDisplay.textContent = '00:00';
+            }
+          }, 1000);
+        }
+      });
+
+      timerResetBtn.addEventListener('click', resetTimer);
+
+      // -----------------------------------------------------------
+      // 5. INTERACTIVE ANTHOLOGY PRINT COPY CALCULATOR
+      // -----------------------------------------------------------
+      const calcStudents = document.getElementById('calcStudents');
+      const calcTeachers = document.getElementById('calcTeachers');
+      const calcTotalCopies = document.getElementById('calcTotalCopies');
+      const calcBreakdownText = document.getElementById('calcBreakdownText');
+
+      function updateAnthologyCalc() {
+        const students = Math.max(0, parseInt(calcStudents.value, 10) || 0);
+        const teachers = Math.max(0, parseInt(calcTeachers.value, 10) || 0);
+        const fixedCopies = 1 + 1 + 5; // 1 School + 1 Writer + 5 MWC Office
+        const total = students + teachers + fixedCopies;
+
+        calcTotalCopies.textContent = total;
+        calcBreakdownText.textContent = `${students} student${students === 1 ? '' : 's'} + ${teachers} teacher${teachers === 1 ? '' : 's'} + 1 school + 1 writer + 5 MWC office`;
+      }
+
+      calcStudents.addEventListener('input', updateAnthologyCalc);
+      calcTeachers.addEventListener('input', updateAnthologyCalc);
+
+      // -----------------------------------------------------------
+      // 6. INSTANT CROSS-TAB KEYWORD SEARCH
+      // -----------------------------------------------------------
+      const searchInput = document.getElementById('quickSearch');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const searchStatusBanner = document.getElementById('searchStatusBanner');
+      const searchMatchCount = document.getElementById('searchMatchCount');
+      const searchQueryEcho = document.getElementById('searchQueryEcho');
+      const noSearchResults = document.getElementById('noSearchResults');
+      const searchableCards = document.querySelectorAll('.searchable-card');
+
+      function handleSearch(rawQuery) {
+        const query = rawQuery.trim().toLowerCase();
+
+        if (!query) {
+          clearSearchBtn.classList.add('hidden');
+          searchStatusBanner.classList.add('hidden');
+          noSearchResults.classList.add('hidden');
+
+          searchableCards.forEach((card) => card.classList.remove('hidden'));
+          tabPanels.forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== `tab-${activeTab}`);
+          });
+          return;
+        }
+
+        clearSearchBtn.classList.remove('hidden');
+        searchStatusBanner.classList.remove('hidden');
+        searchQueryEcho.textContent = rawQuery.trim();
+
+        tabPanels.forEach((panel) => panel.classList.remove('hidden'));
+
+        let matches = 0;
+        searchableCards.forEach((card) => {
+          const text = card.textContent.toLowerCase();
+          const isMatch = text.includes(query);
+          card.classList.toggle('hidden', !isMatch);
+          if (isMatch) matches += 1;
+        });
+
+        searchMatchCount.textContent = matches;
+        noSearchResults.classList.toggle('hidden', matches > 0);
+      }
+
+      searchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        handleSearch('');
+        searchInput.focus();
+      });
+      document.getElementById('bannerResetSearch').addEventListener('click', () => {
+        searchInput.value = '';
+        handleSearch('');
+      });
+
+      // Initialize app state
+      loadCustomLogo();
+      loadProgress();
+      selectPhase('appreciating');
+      updateAnthologyCalc();
+    })();
+  </script>
+</body>
+</html>
